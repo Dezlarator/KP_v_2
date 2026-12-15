@@ -1,9 +1,9 @@
 /**
  * @file process.h
- * @brief Расчёт показателя качества Q(X), контроль допуска и статистика по окну.
+ * @brief Р Р°СЃС‡С‘С‚ РїРѕРєР°Р·Р°С‚РµР»СЏ РєР°С‡РµСЃС‚РІР° Q(X), РєРѕРЅС‚СЂРѕР»СЊ РґРѕРїСѓСЃРєР° Рё СЃС‚Р°С‚РёСЃС‚РёРєР° РїРѕ РѕРєРЅСѓ.
  *
- * Модуль не зависит от меню: функции расчёта и контроля ничего не выводят и не
- * запрашивают. Вывод выполняют только print_result() и process_source().
+ * РњРѕРґСѓР»СЊ РЅРµ Р·Р°РІРёСЃРёС‚ РѕС‚ РјРµРЅСЋ: С„СѓРЅРєС†РёРё СЂР°СЃС‡С‘С‚Р° Рё РєРѕРЅС‚СЂРѕР»СЏ РЅРёС‡РµРіРѕ РЅРµ РІС‹РІРѕРґСЏС‚ Рё РЅРµ
+ * Р·Р°РїСЂР°С€РёРІР°СЋС‚. Р’С‹РІРѕРґ РІС‹РїРѕР»РЅСЏСЋС‚ С‚РѕР»СЊРєРѕ print_result() Рё process_source().
  */
 #ifndef PROCESS_H
 #define PROCESS_H
@@ -11,7 +11,7 @@
 #include <stddef.h>
 #include <stdio.h>
 
- /* Границы участков кусочной функции Q(X) и её коэффициенты */
+ /* Р“СЂР°РЅРёС†С‹ СѓС‡Р°СЃС‚РєРѕРІ РєСѓСЃРѕС‡РЅРѕР№ С„СѓРЅРєС†РёРё Q(X) Рё РµС‘ РєРѕСЌС„С„РёС†РёРµРЅС‚С‹ */
 #define X_LOW 140.0
 #define X_HIGH 180.0
 #define COEF_QUAD 18.0
@@ -21,40 +21,40 @@
 #define COEF_LIN 3.0
 #define OFFSET_LIN 60.0
 
-/* Настройки по умолчанию */
+/* РќР°СЃС‚СЂРѕР№РєРё РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ */
 #define DEFAULT_Q0 50.0
 #define DEFAULT_TOLERANCE 5.0
 #define DEFAULT_WINDOW 5
 #define DEFAULT_FILENAME "test_data.txt"
 
-/* Ограничения и служебные значения */
+/* РћРіСЂР°РЅРёС‡РµРЅРёСЏ Рё СЃР»СѓР¶РµР±РЅС‹Рµ Р·РЅР°С‡РµРЅРёСЏ */
 #define MAX_LINE_LEN 256
 #define MAX_WINDOW 100
 #define PERCENT 100.0
 #define STDIN_NAME "-"
 #define UTF8_BOM "\xEF\xBB\xBF"
 
-/** Состояние контролируемого параметра. */
+/** РЎРѕСЃС‚РѕСЏРЅРёРµ РєРѕРЅС‚СЂРѕР»РёСЂСѓРµРјРѕРіРѕ РїР°СЂР°РјРµС‚СЂР°. */
 typedef enum {
     STATE_DEVIATION = 0,
     STATE_NORM = 1
 } State;
 
-/** Результат чтения одного измерения из потока. */
+/** Р РµР·СѓР»СЊС‚Р°С‚ С‡С‚РµРЅРёСЏ РѕРґРЅРѕРіРѕ РёР·РјРµСЂРµРЅРёСЏ РёР· РїРѕС‚РѕРєР°. */
 typedef enum {
     READ_OK,
     READ_BAD,
     READ_END
 } ReadStatus;
 
-/** Результат чтения одной строки из потока. */
+/** Р РµР·СѓР»СЊС‚Р°С‚ С‡С‚РµРЅРёСЏ РѕРґРЅРѕР№ СЃС‚СЂРѕРєРё РёР· РїРѕС‚РѕРєР°. */
 typedef enum {
-    LINE_OK,        /**< строка прочитана целиком */
-    LINE_TRUNCATED, /**< строка длиннее буфера, остаток отброшен */
-    LINE_EOF        /**< данных больше нет */
+    LINE_OK,        /**< СЃС‚СЂРѕРєР° РїСЂРѕС‡РёС‚Р°РЅР° С†РµР»РёРєРѕРј */
+    LINE_TRUNCATED, /**< СЃС‚СЂРѕРєР° РґР»РёРЅРЅРµРµ Р±СѓС„РµСЂР°, РѕСЃС‚Р°С‚РѕРє РѕС‚Р±СЂРѕС€РµРЅ */
+    LINE_EOF        /**< РґР°РЅРЅС‹С… Р±РѕР»СЊС€Рµ РЅРµС‚ */
 } LineStatus;
 
-/** Настройки контроля. */
+/** РќР°СЃС‚СЂРѕР№РєРё РєРѕРЅС‚СЂРѕР»СЏ. */
 typedef struct {
     double q0;
     double tolerance;
@@ -62,14 +62,14 @@ typedef struct {
     char filename[MAX_LINE_LEN];
 } Config;
 
-/** Скользящее окно FIFO на кольцевом буфере. */
+/** РЎРєРѕР»СЊР·СЏС‰РµРµ РѕРєРЅРѕ FIFO РЅР° РєРѕР»СЊС†РµРІРѕРј Р±СѓС„РµСЂРµ. */
 typedef struct {
     double data[MAX_WINDOW];
     int head;
     int count;
 } Window;
 
-/** Статистика по значениям окна. */
+/** РЎС‚Р°С‚РёСЃС‚РёРєР° РїРѕ Р·РЅР°С‡РµРЅРёСЏРј РѕРєРЅР°. */
 typedef struct {
     double average;
     double percentage;
@@ -77,18 +77,18 @@ typedef struct {
     int count;
 } Statistics;
 
-/* Ввод и разбор данных */
+/* Р’РІРѕРґ Рё СЂР°Р·Р±РѕСЂ РґР°РЅРЅС‹С… */
 LineStatus read_line(FILE* stream, char line[], size_t size);
 int parse_double(const char* text, double* value);
 int parse_int(const char* text, int* value);
 ReadStatus read_measurement(FILE* file, double* x);
 
-/* Настройки */
+/* РќР°СЃС‚СЂРѕР№РєРё */
 void init_config(Config* cfg);
 int set_filename(Config* cfg, const char* name);
 int is_stdin_name(const char* name);
 
-/* Расчёт и контроль */
+/* Р Р°СЃС‡С‘С‚ Рё РєРѕРЅС‚СЂРѕР»СЊ */
 double calc_quality(double x);
 double calc_deviation(double q, double q0, double tolerance);
 State control_state(double q, double q0, double tolerance);
@@ -96,7 +96,7 @@ void window_reset(Window* window);
 void add_to_window(Window* window, int window_size, double q);
 Statistics calc_statistics(const Window* window, double q0, double tolerance);
 
-/* Вывод и обработка источника данных */
+/* Р’С‹РІРѕРґ Рё РѕР±СЂР°Р±РѕС‚РєР° РёСЃС‚РѕС‡РЅРёРєР° РґР°РЅРЅС‹С… */
 void print_result(double x, double q, State state, double deviation);
 int process_source(const Config* cfg);
 int append_measurement(const Config* cfg, double x);
