@@ -39,9 +39,10 @@ $$
 ## 📊 Блок-схемы алгоритма
 
 Блок-схема X → f(X) → Q → CONTROL → STATE   
-<img width="649" height="641" alt="image" src="https://github.com/user-attachments/assets/8389d110-52c6-4337-82fa-5f1c6ae22198" />   
+<img width="2231" height="2702" alt="image" src="https://github.com/user-attachments/assets/407b71cd-4e54-48d8-8a7e-7f26beab85cb" />
+
 Блок-схема Q[] → заданный интервал → STATISTICS   
-<img width="618" height="445" alt="image" src="https://github.com/user-attachments/assets/5deba682-db71-4e9c-b071-7cbcc6cc7cd0" />   
+<img width="2163" height="2343" alt="image" src="https://github.com/user-attachments/assets/5ffd2502-7472-42e3-8902-e5f87b65e97f" />
 
 Блок-схема работы программы: запуск, меню и обработка источника данных (файл или stdin)
 
